@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T15:44:17Z",
+  "updated": "2026-11-29T15:45:17Z",
   "projects": {
     "automacao-servidor": "2026-11-26T16:48:41Z",
     "buffer-cli": "2026-11-10T18:46:20Z",
@@ -10,6 +10,6 @@
     "painel-operacao": "2026-11-24T12:54:47Z",
     "painel-pessoal": "2026-11-27T17:15:05Z",
     "radar-x": "2026-11-19T11:15:27Z",
-    "servidor-domestico": "2026-11-27T11:40:41Z"
+    "servidor-domestico": "2026-11-29T09:03:57Z"
   }
 }
