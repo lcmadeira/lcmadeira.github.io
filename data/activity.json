@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-29T15:45:17Z",
+  "updated": "2026-11-30T19:36:17Z",
   "projects": {
-    "automacao-servidor": "2026-11-26T16:48:41Z",
+    "automacao-servidor": "2026-11-30T09:56:05Z",
     "buffer-cli": "2026-11-10T18:46:20Z",
-    "homelab-control": "2026-11-26T16:48:41Z",
+    "homelab-control": "2026-11-30T09:56:05Z",
     "inbox-assistant": "2026-11-23T21:29:58Z",
     "indicador-servico": "2026-11-19T17:56:48Z",
     "monitor-sla": "2026-11-16T12:08:46Z",
     "painel-operacao": "2026-11-24T12:54:47Z",
-    "painel-pessoal": "2026-11-27T17:15:05Z",
-    "radar-x": "2026-11-19T11:15:27Z",
-    "servidor-domestico": "2026-11-29T09:03:57Z"
+    "painel-pessoal": "2026-11-30T14:12:41Z",
+    "radar-x": "2026-11-30T17:04:26Z",
+    "servidor-domestico": "2026-11-30T11:37:20Z"
   }
 }
