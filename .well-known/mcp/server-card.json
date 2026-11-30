@@ -1,0 +1,64 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.lcmadeira/portugal-hoje",
+  "title": "Portugal hoje",
+  "version": "1.0.0",
+  "description": "Servidor MCP só de leitura com dados públicos de Portugal: eletricidade OMIE, Euribor, barragens, cabaz alimentar, Certificados de Aforro, salário médio, habitação e exportações.",
+  "websiteUrl": "https://lcmadeira.github.io/dash/",
+  "repository": {
+    "url": "https://github.com/lcmadeira/dash",
+    "source": "github",
+    "subfolder": "worker"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dash-data-gateway.luiscarlosmadeira.workers.dev/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ]
+    }
+  ],
+  "serverInfo": {
+    "name": "portugal-hoje",
+    "title": "Portugal hoje",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://dash-data-gateway.luiscarlosmadeira.workers.dev/mcp"
+  },
+  "protocolVersion": "2025-11-25",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_portugal_datasets",
+      "title": "Listar dados de Portugal",
+      "description": "Lista os conjuntos de dados estáticos de Portugal do painel 'Portugal hoje', com descrição e URL."
+    },
+    {
+      "name": "get_portugal_dataset",
+      "title": "Ler dados de Portugal",
+      "description": "Devolve um conjunto de dados de Portugal em JSON, com a fonte oficial e a data de observação em _meta."
+    },
+    {
+      "name": "get_electricity_prices",
+      "title": "Preço da eletricidade (OMIE, Portugal)",
+      "description": "Preços horários do mercado diário OMIE para Portugal (EUR/MWh) num dia. É o preço grossista, não a fatura doméstica. Sem data, usa o dia de hoje em Lisboa."
+    },
+    {
+      "name": "get_euribor",
+      "title": "Euribor (BCE)",
+      "description": "Euribor a 1, 3, 6 e 12 meses (médias mensais publicadas pelo BCE), com a série recente."
+    }
+  ],
+  "authentication": {
+    "required": false
+  }
+}

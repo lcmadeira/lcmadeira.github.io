@@ -7,6 +7,23 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:lcmadeira.github.io:portugal-hoje:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://dash-data-gateway.luiscarlosmadeira.workers.dev/mcp/server-card",
+      "description": "Servidor MCP só de leitura com dados públicos de Portugal: eletricidade OMIE, Euribor e os conjuntos de dados do painel.",
+      "tags": [
+        "portugal",
+        "mcp",
+        "energia",
+        "euribor"
+      ],
+      "representativeQueries": [
+        "preço da eletricidade em Portugal hoje por hora",
+        "valor atual da Euribor a 6 meses",
+        "quanto está o cabaz alimentar da DECO"
+      ]
+    },
+    {
       "identifier": "urn:air:lcmadeira.github.io:portugal-hoje-dados:skill",
       "displayName": "Dados do painel Portugal hoje",
       "type": "application/agent-skills+md",
