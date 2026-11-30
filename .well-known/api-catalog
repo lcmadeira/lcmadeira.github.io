@@ -1,0 +1,23 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://lcmadeira.github.io/dash/data/",
+      "service-desc": [
+        {
+          "href": "https://lcmadeira.github.io/dash/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://lcmadeira.github.io/.well-known/agent-skills/portugal-hoje-dados/SKILL.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://lcmadeira.github.io/dash/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

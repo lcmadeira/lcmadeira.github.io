@@ -1,0 +1,43 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Luís Carlos Madeira",
+    "identifier": "lcmadeira.github.io",
+    "documentationUrl": "https://lcmadeira.github.io/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:lcmadeira.github.io:portugal-hoje-dados:skill",
+      "displayName": "Dados do painel Portugal hoje",
+      "type": "application/agent-skills+md",
+      "url": "https://lcmadeira.github.io/.well-known/agent-skills/portugal-hoje-dados/SKILL.md",
+      "description": "Skill para obter dados de Portugal (barragens, cabaz DECO, Certificados de Aforro, salário médio, habitação, exportações) com fonte e data.",
+      "tags": [
+        "portugal",
+        "dados-abertos",
+        "economia"
+      ],
+      "representativeQueries": [
+        "qual é a taxa atual dos Certificados de Aforro",
+        "quanto custa o cabaz alimentar da DECO esta semana",
+        "nível de armazenamento das barragens em Portugal",
+        "salário médio em Portugal no último trimestre"
+      ]
+    },
+    {
+      "identifier": "urn:air:lcmadeira.github.io:portugal-hoje-dados:openapi",
+      "displayName": "Portugal hoje · dados estáticos (OpenAPI)",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://lcmadeira.github.io/dash/openapi.json",
+      "description": "Descrição OpenAPI 3.1 dos ficheiros JSON de dados de Portugal publicados pelo painel.",
+      "tags": [
+        "portugal",
+        "openapi"
+      ],
+      "representativeQueries": [
+        "preço mediano da habitação em Portugal por m2",
+        "exportações portuguesas por país de destino"
+      ]
+    }
+  ]
+}

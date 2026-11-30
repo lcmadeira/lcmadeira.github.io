@@ -1,0 +1,34 @@
+---
+name: portugal-hoje-dados
+description: Obter dados de Portugal publicados pelo painel "Portugal hoje" (lcmadeira.github.io/dash) - barragens, cabaz alimentar DECO, Certificados de Aforro, salário médio, preço da habitação e exportações - em JSON, com a fonte oficial e a data de observação. Usar quando for pedido um destes indicadores para Portugal.
+license: MIT (código); os dados seguem os termos de cada fonte indicada em _meta.source
+---
+
+# Dados do painel "Portugal hoje"
+
+O painel <https://lcmadeira.github.io/dash/> publica conjuntos de dados de Portugal como ficheiros JSON estáticos, atualizados automaticamente a partir de fontes oficiais. São só de leitura, sem autenticação e com CORS aberto.
+
+## Conjuntos de dados
+
+| Pedido | URL | Fonte | Periodicidade |
+| --- | --- | --- | --- |
+| Armazenamento das barragens por bacia (%) | https://lcmadeira.github.io/dash/data/dams.json | SNIRH/APA | mensal |
+| Cabaz alimentar DECO PROteste (EUR) | https://lcmadeira.github.io/dash/data/cabaz.json | DECO PROteste, via notícias da Lusa | semanal |
+| Taxa dos Certificados de Aforro Série F (%) | https://lcmadeira.github.io/dash/data/aforro.json | IGCP | mensal |
+| Salário médio bruto mensal (EUR) | https://lcmadeira.github.io/dash/data/salarios.json | INE, série 0011130 | trimestral |
+| Valor mediano da habitação (EUR/m²) | https://lcmadeira.github.io/dash/data/imob.json | INE | trimestral |
+| Exportações de bens por destino e produto (EUR) | https://lcmadeira.github.io/dash/data/exports.json | INE | mensal (últimos 12 meses) |
+
+A descrição formal (OpenAPI 3.1) está em <https://lcmadeira.github.io/dash/openapi.json>.
+
+## Como usar
+
+1. Pedir o ficheiro com `GET` (por exemplo `curl -s https://lcmadeira.github.io/dash/data/aforro.json`).
+2. Ler sempre `_meta`: `source` (fonte oficial), `state` (`live` quando veio da fonte) e `observedAt` (data da observação, em milissegundos desde 1970 ou como período, por exemplo `"Q2 2026"`).
+3. Na resposta, indicar a fonte e a data da observação. Se a data for antiga para a periodicidade da tabela, dizê-lo em vez de apresentar o valor como atual.
+
+## Limites
+
+- Os valores são cópias das fontes oficiais; em caso de dúvida, confirmar na fonte.
+- Outros dados do painel (combustíveis, Euribor, eletricidade, meteorologia) são lidos no browser a partir de outras fontes e não estão disponíveis aqui.
+- Num browser com WebMCP, a página do painel também oferece as ferramentas `list_portugal_datasets` e `get_portugal_dataset` com os mesmos dados.
