@@ -31,4 +31,5 @@ A descrição formal (OpenAPI 3.1) está em <https://lcmadeira.github.io/dash/op
 
 - Os valores são cópias das fontes oficiais; em caso de dúvida, confirmar na fonte.
 - Outros dados do painel (combustíveis, Euribor, eletricidade, meteorologia) são lidos no browser a partir de outras fontes e não estão disponíveis aqui.
+- Há também um servidor MCP (Streamable HTTP, sem autenticação, só leitura) em `https://dash-data-gateway.luiscarlosmadeira.workers.dev/mcp`, com estes dados e ainda o preço horário da eletricidade OMIE e a Euribor; descrição em `/.well-known/mcp/server-card.json`.
 - Num browser com WebMCP, a página do painel também oferece as ferramentas `list_portugal_datasets` e `get_portugal_dataset` com os mesmos dados.
