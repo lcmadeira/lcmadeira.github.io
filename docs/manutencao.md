@@ -81,6 +81,13 @@ As cores estão em variáveis no topo de `assets/site.css` (as mesmas do Painel 
 3. Se o email mudar: `PUBLIC_EMAIL` em `scripts/check-site.py`.
 4. README do perfil do GitHub, se o link lá aparecer.
 
+### Os ficheiros para agentes de IA (`.well-known/`)
+
+- **`SKILL.md`**: depois de o editar, recalcular o `digest` em `.well-known/agent-skills/index.json` (`sha256sum .well-known/agent-skills/portugal-hoje-dados/SKILL.md`, no formato `sha256:<hex>`). Se o `digest` não coincidir, os agentes recusam a *skill*. Manter a `description` igual nos dois ficheiros.
+- **`mcp/server-card.json`**: não se edita à mão. Gera-se no repositório `dash` com `node scripts/mcp-server-card.mjs > ../lcmadeira.github.io/.well-known/mcp/server-card.json`, sempre que mudarem as ferramentas ou a versão do servidor MCP.
+- **Conjunto de dados novo no painel**: atualizar a tabela do `SKILL.md` (e o `digest`) e, no `dash`, o WebMCP, o `openapi.json` e o servidor MCP (ver o README do `dash`, "Acesso para agentes de IA").
+- **Depois da publicação**: confirmar com `curl` que os ficheiros respondem 200, com JSON válido e CORS `*`, e repetir o teste de *agent readiness* da Cloudflare (75/100 a 30-11-2026).
+
 ## Como testar alterações visuais
 
 Servir o repositório (`python3 -m http.server 8000`) e abrir `/` e `/en/` no browser, em ecrã largo e estreito (o site só tem tema escuro). Sem browser à mão, o Firefox tira capturas sem janela:
