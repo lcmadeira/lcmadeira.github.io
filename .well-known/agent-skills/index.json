@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "portugal-hoje-dados",
+      "type": "skill-md",
+      "description": "Obter dados de Portugal publicados pelo painel \"Portugal hoje\" (lcmadeira.github.io/dash) - barragens, cabaz alimentar DECO, Certificados de Aforro, salário médio, preço da habitação e exportações - em JSON, com a fonte oficial e a data de observação. Usar quando for pedido um destes indicadores para Portugal.",
+      "url": "/.well-known/agent-skills/portugal-hoje-dados/SKILL.md",
+      "digest": "sha256:bd5f67442aa9680bca366fcea9427e83d37fffb5e494a5a11d207a3cc75bea9e"
+    }
+  ]
+}
