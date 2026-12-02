@@ -4,7 +4,7 @@ O que ficou por fazer e o que se sabe que não é perfeito. Ao fazer uma ideia, 
 
 ## Ideias, por ordem de valor
 
-1. **Capturas dos restantes projetos privados** (Monitor de SLA, Inbox Assistant, Radar X), pelo mesmo método das três já feitas (`docs/manutencao.md`, "Capturas nos cartões"): páginas fictícias, nunca ecrãs reais.
+1. **Capturas dos restantes projetos privados** (Inbox Assistant, Radar X; o buffer-cli já tem um comando de exemplo no cartão), pelo mesmo método das três já feitas (`docs/manutencao.md`, "Capturas nos cartões"): páginas fictícias, nunca ecrãs reais.
 2. **Rever o site com dados reais** de visitas e pesquisas (ver `docs/manutencao.md`) e afinar o que se vê primeiro conforme o dispositivo e a origem mais comuns.
 3. **Frase de introdução em "O que uso"**, como a que existe em "Projetos". Ficou de fora por decisão do autor (23-11-2026); reconsiderar se a secção crescer.
 4. **Segundo comando no terminal** (por exemplo os horários dos backups), para equilibrar a altura do painel da direita. Ficou de fora por decisão do autor (23-11-2026).

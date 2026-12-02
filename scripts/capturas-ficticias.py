@@ -64,7 +64,40 @@ def ind(t):
 <div style="margin:12px 0 6px;font-size:13px"><span style="color:#89b4fa">━ {t['today2']}</span> &nbsp; <span style="color:#6c7086">╌ {t['lw']}</span></div>
 <svg width={W} height={H} style="overflow:visible">{grid}{thr}<polyline fill=none stroke="#6c7086" stroke-dasharray="5 4" stroke-width=2 points="{pl}"/><polyline fill=none stroke="#89b4fa" stroke-width=2.5 points="{pc}"/></svg>
 <div class=row style="margin-top:12px"><span class=warn>⚠ {t['below']}</span></div></div>''',h=420,w=660)
+
+S={'pt':dict(t='Monitor de SLA',sub='Indicadores de nível de serviço',last='Última extração',nxt='Próxima extração',ok='dados atualizados',svc='Serviço',val='SLA',st='Estado',hist='Histórico de cálculos',csv='Exportar resumo CSV',try_='Nova tentativa',okk='Cumprido',bad='Abaixo',dc=',',runs=['09:15 · concluída','09:30 · concluída','09:45 · 2.ª tentativa, concluída','10:00 · concluída']),
+ 'en':dict(t='SLA Monitor',sub='Service-level indicators',last='Last extraction',nxt='Next extraction',ok='data up to date',svc='Service',val='SLA',st='Status',hist='Calculation history',csv='Export summary as CSV',try_='Retry',okk='Met',bad='Below',dc='.',runs=['09:15 · completed','09:30 · completed','09:45 · 2nd attempt, completed','10:00 · completed'])}
+def sla(t):
+    s=S[LANG]; d=s['dc']
+    rows=[('A',98.7,1),('B',96.2,1),('C',91.4,0),('D',99.1,1),('E',97.5,1)]
+    tr=''.join(f'<div class=row style="display:grid;grid-template-columns:1fr 90px 100px;text-align:right"><span style="text-align:left">{s["svc"]} {n}</span><span>{str(v).replace(".",d)} %</span><span class={"ok" if g else "warn"}>{s["okk"] if g else s["bad"]}</span></div>' for n,v,g in rows)
+    rn=''.join(f'<div class=row><span class=mut>{r}</span></div>' for r in s['runs'])
+    return page(f'''<div class=top><h1>{s['t']}</h1><span class=pill>{s['ok']}</span><span class=mut>{s['last']} 10:00 · {s['nxt']} 10:15</span></div>
+<div class=g style="grid-template-columns:1.6fr 1fr"><div class=c><h2>{s['sub']}</h2><div class=row style="display:grid;grid-template-columns:1fr 90px 100px;text-align:right;color:#7f849c;font-size:12px"><span style="text-align:left">{s['svc']}</span><span>{s['val']}</span><span>{s['st']}</span></div>{tr}</div>
+<div class=c><h2>{s['hist']}</h2>{rn}<div class=row><span class=ok>⬇ {s['csv']}</span></div></div></div>''')
+LANG='pt'
+
+# Versões compactas (560 px de largura) para as miniaturas dos cartões: o texto fica legível quando a imagem é reduzida
+def tsla(t):
+    s=S[LANG]; d=s['dc']; g='display:grid;grid-template-columns:1fr 90px 100px;text-align:right'
+    tr=''.join(f'<div class=row style="{g}"><span style="text-align:left">{s["svc"]} {n}</span><span>{str(v).replace(".",d)} %</span><span class={"ok" if o else "warn"}>{s["okk"] if o else s["bad"]}</span></div>' for n,v,o in [('A',98.7,1),('B',96.2,1),('C',91.4,0),('D',99.1,1)])
+    return page(f'<div class=top style="margin-bottom:14px"><h1>{s["t"]}</h1><span class=pill>{s["ok"]}</span></div><div class=c><h2>{s["sub"]}</h2><div class=row style="{g};color:#7f849c;font-size:12px"><span style="text-align:left">{s["svc"]}</span><span>{s["val"]}</span><span>{s["st"]}</span></div>{tr}</div>',w=560)
+def top(t):
+    xs=range(20); W,H=460,170
+    series=[('A','#89b4fa',[60+8*math.sin(i/3)+i*.6 for i in xs]),('B','#f9e2af',[55-i*.55+4*math.sin(i/2) for i in xs]),('C','#a6e3a1',[70+6*math.sin(i/4+1) for i in xs])]
+    lines=''.join(f'<polyline fill=none stroke="{c}" stroke-width=2.5 points="{poly(v,W,H,100,30)}"/>' for _,c,v in series)
+    leg=''.join(f'<span style="color:{c};margin-right:16px">● {t["svc"]} {n}</span>' for n,c,_ in series)
+    grid=''.join(f'<line x1=0 x2={W} y1={H*k/4} y2={H*k/4} stroke="#313244"/>' for k in range(5))
+    return page(f'<div class=top style="margin-bottom:14px"><h1>{t["op"]}</h1></div><div class=c><h2>{t["today"]}</h2><div style="margin-bottom:8px">{leg}</div><svg width={W} height={H} style="overflow:visible">{grid}{lines}</svg></div>',w=560)
+def thc(t):
+    bks=[(t['sh'],6),('Paperless',5),(t['ret'],9)]
+    b=''.join(f'<div class=row><span><span class=dot></span>{n}</span><span class=mut>{(t["ago"]+" ") if t["ago"] else ""}{h} h{"" if t["ago"] else " ago"}</span></div>' for n,h in bks[:2])
+    return page(f"""<div class=top style="margin-bottom:12px"><h1>{t['hc']}</h1><span class=pill>{t['ok']}</span></div>
+<div class=g style="grid-template-columns:repeat(3,1fr);gap:12px"><div class=c style="padding:14px"><h2>{t['mem']}</h2><div class=big>41 %</div><div class=bar><i style="width:41%"></i></div></div>
+<div class=c style="padding:14px"><h2>{t['load']}</h2><div class=big>0{t['dc']}32</div></div><div class=c style="padding:14px"><h2>TLS</h2><div class="big ok">OK</div></div></div>
+<div class=c style="margin-top:12px"><h2>{t['bk']}</h2>{b}</div>""",w=560)
 for lang in ('pt','en'):
+    LANG=lang
     t=T[lang]
-    for name,f in (('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
+    for name,f in (('t-monitor-sla',tsla),('t-painel-operacao',top),('t-homelab-control',thc),('monitor-sla',sla),('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
         open(f'{name}-{lang}.html','w',encoding='utf-8').write(f(t))
