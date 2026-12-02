@@ -96,8 +96,40 @@ def thc(t):
 <div class=g style="grid-template-columns:repeat(3,1fr);gap:12px"><div class=c style="padding:14px"><h2>{t['mem']}</h2><div class=big>41 %</div><div class=bar><i style="width:41%"></i></div></div>
 <div class=c style="padding:14px"><h2>{t['load']}</h2><div class=big>0{t['dc']}32</div></div><div class=c style="padding:14px"><h2>TLS</h2><div class="big ok">OK</div></div></div>
 <div class=c style="margin-top:12px"><h2>{t['bk']}</h2>{b}</div>""",w=560)
+
+# Inbox Assistant e Radar X (dados inventados: remetentes, temas e textos genéricos)
+X={'pt':dict(ia='Inbox Assistant',ia_ok='triagem concluída',ia_last='Última triagem 10:05',sub='Mensagens classificadas',snd='Remetente',cat='Categoria',act='Ação',
+  rows=[('Remetente A','Fatura','Enviada para o arquivo'),('Remetente B','Newsletter','Arquivada'),('Remetente C','Pessoal','Mantida na caixa'),('Remetente D','Fatura','Enviada para o arquivo'),('Remetente E','Aviso','Mantida na caixa'),('Remetente F','Newsletter','Arquivada')],
+  sum='Resumo diário',sumrows=[('Mensagens lidas','24'),('Anexos arquivados','3'),('Repetidas ignoradas','0'),('Classificadas por regras','21'),('Classificadas por LLM','3')],tg='enviado no Telegram às 18:00',
+  rx='Radar X',trend='Temas em tendência',tr=[('Tema 1','12 fontes'),('Tema 2','8 fontes'),('Tema 3','5 fontes')],draft='Rascunho',tone='tom: informativo',
+  text='Resumo claro do tema, em português europeu, com os factos principais e sem sensacionalismo.',src='Fontes: Fonte 1 · Fonte 2 · Fonte 3',conf='Confirmar e agendar',note='nada é publicado sem a tua confirmação',net='X · Threads'),
+ 'en':dict(ia='Inbox Assistant',ia_ok='triage complete',ia_last='Last triage 10:05',sub='Classified messages',snd='Sender',cat='Category',act='Action',
+  rows=[('Sender A','Invoice','Sent to the archive'),('Sender B','Newsletter','Archived'),('Sender C','Personal','Kept in inbox'),('Sender D','Invoice','Sent to the archive'),('Sender E','Notice','Kept in inbox'),('Sender F','Newsletter','Archived')],
+  sum='Daily summary',sumrows=[('Messages read','24'),('Attachments archived','3'),('Duplicates skipped','0'),('Classified by rules','21'),('Classified by LLM','3')],tg='sent on Telegram at 18:00',
+  rx='Radar X',trend='Trending topics',tr=[('Topic 1','12 sources'),('Topic 2','8 sources'),('Topic 3','5 sources')],draft='Draft',tone='tone: informative',
+  text='A clear summary of the topic, with the main facts and no sensationalism.',src='Sources: Source 1 · Source 2 · Source 3',conf='Confirm and schedule',note='nothing is published without your confirmation',net='X · Threads')}
+CATC={'Fatura':'ok','Invoice':'ok','Newsletter':'mut','Pessoal':'warn','Personal':'warn','Aviso':'warn','Notice':'warn'}
+GR='display:grid;grid-template-columns:1fr 110px 190px;text-align:left'
+def iarows(s,n):
+    return ''.join(f'<div class=row style="{GR}"><span>{a}</span><span class={CATC[b]}>{b}</span><span class=mut>{c}</span></div>' for a,b,c in s['rows'][:n])
+def inbox(t):
+    s=X[LANG]
+    sm=''.join(f'<div class=row><span>{a}</span><span>{b}</span></div>' for a,b in s['sumrows'])
+    return page(f'<div class=top><h1>{s["ia"]}</h1><span class=pill>{s["ia_ok"]}</span><span class=mut>{s["ia_last"]}</span></div><div class=g style="grid-template-columns:1.7fr 1fr"><div class=c><h2>{s["sub"]}</h2><div class=row style="{GR};color:#7f849c;font-size:12px"><span>{s["snd"]}</span><span>{s["cat"]}</span><span>{s["act"]}</span></div>{iarows(s,6)}</div><div class=c><h2>{s["sum"]}</h2>{sm}<div class=mut style="margin-top:8px">{s["tg"]}</div></div></div>')
+def tinbox(t):
+    s=X[LANG]; g='display:grid;grid-template-columns:1fr 96px 150px'
+    r=''.join(f'<div class=row style="{g}"><span>{a}</span><span class={CATC[b]}>{b}</span><span class=mut>{c}</span></div>' for a,b,c in s['rows'][:4])
+    return page(f'<div class=top style="margin-bottom:14px"><h1>{s["ia"]}</h1><span class=pill>{s["ia_ok"]}</span></div><div class=c><h2>{s["sub"]}</h2><div class=row style="{g};color:#7f849c;font-size:12px"><span>{s["snd"]}</span><span>{s["cat"]}</span><span>{s["act"]}</span></div>{r}</div>',w=560)
+BTN='display:inline-block;background:#89b4fa;color:#11111b;border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px'
+def radar(t):
+    s=X[LANG]
+    tr=''.join(f'<div class=row><span>{a}</span><span class=mut>{b}</span></div>' for a,b in s['tr'])
+    return page(f'<div class=top><h1>{s["rx"]}</h1><span class=mut>{s["net"]}</span></div><div class=g style="grid-template-columns:1fr 1.4fr"><div class=c><h2>{s["trend"]}</h2>{tr}</div><div class=c><h2>{s["draft"]} · {s["tone"]}</h2><div style="font-size:16px;line-height:1.5;margin-bottom:10px">{s["text"]}</div><div class=mut>{s["src"]}</div><div style="margin-top:14px"><span style="{BTN}">{s["conf"]}</span> &nbsp;<span class=mut>{s["note"]}</span></div></div></div>')
+def tradar(t):
+    s=X[LANG]
+    return page(f'<div class=top style="margin-bottom:14px"><h1>{s["rx"]}</h1><span class=mut>{s["net"]}</span></div><div class=c><h2>{s["draft"]} · {s["tone"]}</h2><div style="font-size:16px;line-height:1.5;margin-bottom:10px">{s["text"]}</div><div class=mut>{s["src"]}</div><div style="margin-top:14px"><span style="{BTN}">{s["conf"]}</span></div><div class=mut style="margin-top:8px;font-size:12px">{s["note"]}</div></div>',w=560)
 for lang in ('pt','en'):
     LANG=lang
     t=T[lang]
-    for name,f in (('t-monitor-sla',tsla),('t-painel-operacao',top),('t-homelab-control',thc),('monitor-sla',sla),('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
+    for name,f in (('t-inbox-assistant',tinbox),('t-radar-x',tradar),('inbox-assistant',inbox),('radar-x',radar),('t-monitor-sla',tsla),('t-painel-operacao',top),('t-homelab-control',thc),('monitor-sla',sla),('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
         open(f'{name}-{lang}.html','w',encoding='utf-8').write(f(t))
