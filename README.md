@@ -30,9 +30,11 @@ Ao mudar o funcionamento do site, atualizar este README; ao tomar uma decisão, 
 | `assets/404.js` | Mostra na página de erro o endereço pedido |
 | `data/activity.json` | Data da última alteração de cada projeto, gerada pela automação diária |
 | `assets/og.png`, `assets/og-en.png` | Imagens de pré-visualização para as redes sociais (1200×630), geradas a partir de `scripts/og-image.html` (instruções no próprio ficheiro); a frase tem de ser igual à do topo |
+| `assets/<projeto>[-en].webp`, `assets/<projeto>[-en]-card.webp` | Imagens ilustrativas dos nove cartões de projetos privados (página inteira e miniatura 16:9, PT e EN), com dados inventados; ver "Capturas nos cartões" em `docs/manutencao.md` |
 | `favicon.svg`, `favicon.ico`, `assets/*icon*.png` | Ícone do site (monograma LM). O original é o `favicon.svg`; os PNG e o ICO são gerados a partir dele (ver `docs/manutencao.md`) |
 | `scripts/check-site.py` | Verificações antes de publicar (ver abaixo) |
 | `scripts/update-activity.py` | Atualiza `data/activity.json` |
+| `scripts/capturas-ficticias.py` | Gera as páginas fictícias de onde saem essas imagens (não é uma página do site) |
 | `scripts/og-image.html` | Modelo das imagens de pré-visualização (não é uma página do site) |
 | `.github/workflows/` | Automação: `check.yml` e `activity.yml` |
 | `lighthouserc.json` | Páginas e limites da auditoria Lighthouse na CI (ver "Automação") |
