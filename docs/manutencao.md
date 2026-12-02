@@ -88,6 +88,15 @@ As cores estão em variáveis no topo de `assets/site.css` (as mesmas do Painel 
 - **Conjunto de dados novo no painel**: atualizar a tabela do `SKILL.md` (e o `digest`) e, no `dash`, o WebMCP, o `openapi.json` e o servidor MCP (ver o README do `dash`, "Acesso para agentes de IA").
 - **Depois da publicação**: confirmar com `curl` que os ficheiros respondem 200, com JSON válido e CORS `*`, e repetir o teste de *agent readiness* da Cloudflare (75/100 a 30-11-2026).
 
+## Capturas nos cartões
+
+Três cartões (Painel de operação, Indicador de serviço, Homelab Control) têm uma miniatura com clique para ampliar. **Não são capturas dos projetos reais**: são páginas desenhadas de raiz, com dados inventados, geradas por `scripts/capturas-ficticias.py` (uma versão por língua, PT e EN). Nunca fotografar o painel real: tem nomes de máquinas, IPs e valores reais.
+
+1. Gerar o HTML: `python3 scripts/capturas-ficticias.py` (escreve `<nome>-<pt|en>.html` na pasta atual; usar uma pasta temporária).
+2. Capturar cada página com o Firefox sem janela (1256 px de largura; 716 px no indicador), cortar a margem vazia e guardar em `assets/<nome>[-en].webp` (inteira) e `assets/<nome>[-en]-card.webp` (640 px de largura, miniatura).
+3. Ver a imagem inteira antes de publicar: só nomes genéricos, nenhum IP, domínio, métrica ou limiar reais.
+4. O markup (`a.card-shot` e a classe `has-shot` no cartão) está nas duas páginas; mudar uma imagem obriga a mudar as duas línguas.
+
 ## Como testar alterações visuais
 
 Servir o repositório (`python3 -m http.server 8000`) e abrir `/` e `/en/` no browser, em ecrã largo e estreito (o site só tem tema escuro). Sem browser à mão, o Firefox tira capturas sem janela:
