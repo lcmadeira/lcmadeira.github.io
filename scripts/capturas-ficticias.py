@@ -147,8 +147,41 @@ def bterm(b,full):
     return lines
 def buffercli(t): return page(f'<div style="{TERM}">{bterm(None,True)}</div>',w=900)
 def tbuffercli(t): return page(f'<div style="{TERM};font-size:12.5px;white-space:nowrap;overflow:hidden">{bterm(None,False)}</div>',w=560)
+
+# Servidor doméstico e Automação do servidor (dados inventados)
+V={'pt':dict(hs='Servidor doméstico',hs_ok='tudo a correr',svc='Serviços',name='Serviço',stack='Função',st='Estado',up='ativo',
+  rows=[('Nextcloud','ficheiros'),('Paperless-ngx','documentos'),('FreshRSS','notícias'),('Uptime Kuma','disponibilidade'),('Netdata','métricas')],
+  dep='Deploy contínuo',steps=[('push','ramo principal'),('CI','validação'),('deploy','servidor')],depok='último deploy concluído',
+  au='Automação do servidor',au_ok='backups verificados',bk='Backups de hoje',job='Tarefa',when='Hora',res='Resultado',
+  jobs=[('Partilha','18:00','Verificado'),('Paperless','19:30','Verificado'),('Nextcloud','20:00','Verificado'),('Réplica externa','—','Cifrada')],
+  nxt='Próximo ciclo',sched='agendado',down='Encerramento depois dos backups',wake='Arranque automático no próximo dia útil'),
+ 'en':dict(hs='Home server',hs_ok='all running',svc='Services',name='Service',stack='Role',st='Status',up='running',
+  rows=[('Nextcloud','files'),('Paperless-ngx','documents'),('FreshRSS','news'),('Uptime Kuma','availability'),('Netdata','metrics')],
+  dep='Continuous deployment',steps=[('push','main branch'),('CI','validation'),('deploy','server')],depok='last deploy completed',
+  au='Server automation',au_ok='backups verified',bk="Today's backups",job='Job',when='Time',res='Result',
+  jobs=[('Share','18:00','Verified'),('Paperless','19:30','Verified'),('Nextcloud','20:00','Verified'),('Off-site replica','—','Encrypted')],
+  nxt='Next cycle',sched='scheduled',down='Shutdown after the backups',wake='Automatic start on the next working day')}
+GV='display:grid;grid-template-columns:1fr 130px 90px;text-align:right'
+def svrows(v,n): return ''.join(f'<div class=row style="{GV}"><span style="text-align:left"><span class=dot></span>{a}</span><span class=mut>{b}</span><span class=ok>{v["up"]}</span></div>' for a,b in v['rows'][:n])
+def sthead(v): return f'<div class=row style="{GV};color:#7f849c;font-size:12px"><span style="text-align:left">{v["name"]}</span><span>{v["stack"]}</span><span>{v["st"]}</span></div>'
+def pipe(v): return ' <span class=mut>→</span> '.join(f'<span class=ok>✓ {a}</span> <span class=mut>({b})</span>' for a,b in v['steps'])
+def servidor(t):
+    v=V[LANG]
+    return page(f'<div class=top><h1>{v["hs"]}</h1><span class=pill>{v["hs_ok"]}</span></div><div class=g style="grid-template-columns:1.6fr 1fr"><div class=c><h2>{v["svc"]}</h2>{sthead(v)}{svrows(v,5)}</div><div class=c><h2>{v["dep"]}</h2><div style="line-height:2">{pipe(v)}</div><div class=mut style="margin-top:10px">{v["depok"]}</div></div></div>')
+def tservidor(t):
+    v=V[LANG]
+    return page(f'<div class=top style="margin-bottom:14px"><h1>{v["hs"]}</h1><span class=pill>{v["hs_ok"]}</span></div><div class=c><h2>{v["svc"]}</h2>{sthead(v)}{svrows(v,4)}</div>',w=560)
+GA='display:grid;grid-template-columns:1fr 70px 110px;text-align:right'
+def aurows(v,n): return ''.join(f'<div class=row style="{GA}"><span style="text-align:left"><span class=dot></span>{a}</span><span class=mut>{b}</span><span class=ok>{c}</span></div>' for a,b,c in v['jobs'][:n])
+def auhead(v): return f'<div class=row style="{GA};color:#7f849c;font-size:12px"><span style="text-align:left">{v["job"]}</span><span>{v["when"]}</span><span>{v["res"]}</span></div>'
+def automacao(t):
+    v=V[LANG]
+    return page(f'<div class=top><h1>{v["au"]}</h1><span class=pill>{v["au_ok"]}</span></div><div class=g style="grid-template-columns:1.6fr 1fr"><div class=c><h2>{v["bk"]}</h2>{auhead(v)}{aurows(v,4)}</div><div class=c><h2>{v["nxt"]}</h2><div class=row><span>{v["down"]}</span><span class=mut>{v["sched"]}</span></div><div class=row><span>{v["wake"]}</span><span class=mut>{v["sched"]}</span></div></div></div>')
+def tautomacao(t):
+    v=V[LANG]
+    return page(f'<div class=top style="margin-bottom:14px"><h1>{v["au"]}</h1><span class=pill>{v["au_ok"]}</span></div><div class=c><h2>{v["bk"]}</h2>{auhead(v)}{aurows(v,4)}</div>',w=560)
 for lang in ('pt','en'):
     LANG=lang
     t=T[lang]
-    for name,f in (('t-buffer-cli',tbuffercli),('buffer-cli',buffercli),('t-inbox-assistant',tinbox),('t-radar-x',tradar),('inbox-assistant',inbox),('radar-x',radar),('t-monitor-sla',tsla),('t-painel-operacao',top),('t-homelab-control',thc),('monitor-sla',sla),('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
+    for name,f in (('t-servidor-domestico',tservidor),('servidor-domestico',servidor),('t-automacao-servidor',tautomacao),('automacao-servidor',automacao),('t-buffer-cli',tbuffercli),('buffer-cli',buffercli),('t-inbox-assistant',tinbox),('t-radar-x',tradar),('inbox-assistant',inbox),('radar-x',radar),('t-monitor-sla',tsla),('t-painel-operacao',top),('t-homelab-control',thc),('monitor-sla',sla),('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
         open(f'{name}-{lang}.html','w',encoding='utf-8').write(f(t))
