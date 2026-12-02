@@ -292,5 +292,5 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 /* Captura (dados fictícios) dentro do cartão, com clique para ampliar */
 .card.has-shot { grid-template-rows: auto auto auto 1fr auto auto auto; }
 .card-shot { display: block; border-radius: var(--rs); overflow: hidden; border: 1px solid var(--b); line-height: 0; }
-.card-shot img { display: block; width: 100%; height: auto; }
+.card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-shot:hover, .card-shot:focus-visible { border-color: var(--accent); }
