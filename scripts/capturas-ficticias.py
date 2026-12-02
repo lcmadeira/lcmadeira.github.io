@@ -128,8 +128,22 @@ def radar(t):
 def tradar(t):
     s=X[LANG]
     return page(f'<div class=top style="margin-bottom:14px"><h1>{s["rx"]}</h1><span class=mut>{s["net"]}</span></div><div class=c><h2>{s["draft"]} · {s["tone"]}</h2><div style="font-size:16px;line-height:1.5;margin-bottom:10px">{s["text"]}</div><div class=mut>{s["src"]}</div><div style="margin-top:14px"><span style="{BTN}">{s["conf"]}</span></div><div class=mut style="margin-top:8px;font-size:12px">{s["note"]}</div></div>',w=560)
+
+# buffer-cli: terminal com dados inventados
+B={'pt':dict(cmd='buffer --via x,threads --in 2h "Texto de exemplo."',pv='pré-visualização',x='X',th='Threads',chars='caracteres',lim='limite',dup='duplicados: nenhum',ok='agendada para hoje às 14:30',ch='2 redes · 1 imagem',cmd2='buffer --ficheiro lote.csv --simular',out2='12 publicações · 0 duplicadas · nada enviado'),
+ 'en':dict(cmd='buffer --via x,threads --in 2h "Example text."',pv='preview',x='X',th='Threads',chars='characters',lim='limit',dup='duplicates: none',ok='scheduled for today at 14:30',ch='2 networks · 1 image',cmd2='buffer --file batch.csv --dry-run',out2='12 posts · 0 duplicates · nothing sent')}
+TERM='background:#1e1e2e;border:1px solid #313244;border-radius:12px;padding:18px 20px;font:15px/1.7 monospace'
+def bterm(b,full):
+    b=B[LANG]; pr='<span style="color:#89b4fa">~ $</span>'
+    lines=f'<div>{pr} {b["cmd"]}</div><div style="color:#7f849c;margin-top:6px">{b["pv"]} · {b["ch"]}</div>'
+    lines+=f'<div>  <span style="color:#a6e3a1">✓</span> {b["x"]:8}  {17 if LANG=='pt' else 13} / 280 {b["chars"]}</div><div>  <span style="color:#a6e3a1">✓</span> {b["th"]:8}  {17 if LANG=='pt' else 13} / 500 {b["chars"]}</div><div style="color:#7f849c">  {b["dup"]}</div><div style="margin-top:6px"><span style="color:#a6e3a1">✓ {b["ok"]}</span></div>'
+    lines+=f'<div style="margin-top:12px">{pr} {b["cmd2"]}</div><div style="color:#7f849c">  {b["out2"]}</div>'
+    if full: lines+=f'<div style="margin-top:10px">{pr} <span style="background:#a6e3a1;color:#1e1e2e">&nbsp;</span></div>'
+    return lines
+def buffercli(t): return page(f'<div style="{TERM}">{bterm(None,True)}</div>',w=900)
+def tbuffercli(t): return page(f'<div style="{TERM};font-size:12.5px;white-space:nowrap;overflow:hidden">{bterm(None,False)}</div>',w=560)
 for lang in ('pt','en'):
     LANG=lang
     t=T[lang]
-    for name,f in (('t-inbox-assistant',tinbox),('t-radar-x',tradar),('inbox-assistant',inbox),('radar-x',radar),('t-monitor-sla',tsla),('t-painel-operacao',top),('t-homelab-control',thc),('monitor-sla',sla),('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
+    for name,f in (('t-buffer-cli',tbuffercli),('buffer-cli',buffercli),('t-inbox-assistant',tinbox),('t-radar-x',tradar),('inbox-assistant',inbox),('radar-x',radar),('t-monitor-sla',tsla),('t-painel-operacao',top),('t-homelab-control',thc),('monitor-sla',sla),('homelab-control',hc),('painel-operacao',op),('indicador-servico',ind)):
         open(f'{name}-{lang}.html','w',encoding='utf-8').write(f(t))
