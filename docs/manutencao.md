@@ -90,7 +90,7 @@ As cores estão em variáveis no topo de `assets/site.css` (as mesmas do Painel 
 
 ## Capturas nos cartões
 
-Quatro cartões (Monitor de SLA, Painel de operação, Indicador de serviço, Homelab Control) têm uma miniatura 16:9 com clique para ampliar. **Não são capturas dos projetos reais**: são páginas desenhadas de raiz, com dados inventados, geradas por `scripts/capturas-ficticias.py` (uma versão por língua, PT e EN). Nunca fotografar o painel real: tem nomes de máquinas, IPs e valores reais.
+Seis cartões (Monitor de SLA, Painel de operação, Indicador de serviço, Homelab Control, Inbox Assistant, Radar X) têm uma miniatura 16:9 com clique para ampliar. **Não são capturas dos projetos reais**: são páginas desenhadas de raiz, com dados inventados, geradas por `scripts/capturas-ficticias.py` (uma versão por língua, PT e EN). Nunca fotografar o painel real: tem nomes de máquinas, IPs e valores reais.
 
 1. Gerar o HTML numa pasta temporária: `python3 scripts/capturas-ficticias.py`. Escreve, por língua, a página inteira (`<nome>-<pt|en>.html`) e uma versão compacta de 560 px para a miniatura (`t-<nome>-<pt|en>.html`); a miniatura do Indicador sai da página inteira.
 2. Capturar cada página com o Firefox sem janela (1256 px de largura; 716 px no Indicador; 616×400 px nas compactas) e cortar a margem vazia.
