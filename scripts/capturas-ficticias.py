@@ -1,4 +1,5 @@
 import math, sys
+LANG='pt'
 T={ 'pt':dict(
   run='ativo',wed='qua',dc=',',d2='dados',sh='Partilha',hc='Homelab Control',ok='Tudo em ordem',upd='atualizado há 12 s',mem='Memória',load='Carga',disks='Discos',bk='Backups',ct='Contentores',
   fc='previsão: cheio daqui a 9 meses',ago='há',ret='réplica externa',cert='Certificados TLS',valid='válido ainda 58 dias',upds='Atualizações pendentes',n3='3 de segurança',net='Ligação',lat='latência 14 ms',
@@ -17,7 +18,11 @@ CSS='''*{box-sizing:border-box;margin:0}body{background:#11111b;color:#cdd6f4;fo
 .big{font-size:30px;font-weight:600}.bar{height:8px;background:#313244;border-radius:9px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:#89b4fa}
 .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #2a2b3c;font-size:14px}.row:last-child{border:0}.ok{color:#a6e3a1}.warn{color:#f9e2af}.bad{color:#f38ba8}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#a6e3a1;margin-right:8px}'''
-def page(body,h=760,w=1256): return f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--w:{w}px">{body}'
+NOTA={'pt':'Imagem ilustrativa, com dados inventados: o aspeto real pode ser diferente.','en':'Illustrative image with invented data: the real appearance may differ.'}
+def page(body,h=760,w=1256):
+    foot='' if w==560 else f'<div class=mut style="margin-top:18px;font-size:12px">{NOTA[LANG]}</div>'
+    return f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--w:{w}px">{body}{foot}'
+
 def hc(t):
     disks=[('/',38),(t['d2'],64),('backups',71)]
     d=''.join(f'<div class=row><span>{n}</span><span>{p} %</span></div><div class=bar><i style="width:{p}%"></i></div>' for n,p in disks)

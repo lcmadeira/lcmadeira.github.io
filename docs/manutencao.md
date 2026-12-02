@@ -95,8 +95,9 @@ Sete cartões (Monitor de SLA, Painel de operação, Indicador de serviço, Home
 1. Gerar o HTML numa pasta temporária: `python3 scripts/capturas-ficticias.py` (demora; o resultado aparece logo, mas o processo pode ficar pendurado: interromper depois de listar os ficheiros). Escreve, por língua, a página inteira (`<nome>-<pt|en>.html`) e uma versão compacta de 560 px para a miniatura (`t-<nome>-<pt|en>.html`); a miniatura do Indicador sai da página inteira.
 2. Capturar cada página com o Firefox sem janela (1256 px de largura; 716 px no Indicador; 616×400 px nas compactas) e cortar a margem vazia.
 3. Guardar em `assets/<nome>[-en].webp` (página inteira, para ampliar) e `assets/<nome>[-en]-card.webp` (640×360 px: corte `(28,28)-(588,343)` das compactas; `(28,50)-(548,343)` da página do Indicador, reduzido). O corte é um detalhe de propósito: com a página inteira o texto fica ilegível no tamanho do cartão.
-4. Ver a imagem inteira antes de publicar: só nomes genéricos, nenhum IP, domínio, métrica ou limiar reais.
-5. O markup (`a.card-shot` e a classe `has-shot` no cartão) está nas duas páginas; mudar uma imagem obriga a mudar as duas línguas.
+4. As imagens dizem que são ilustrativas: a etiqueta `span.shot-note` sobre cada miniatura (nas duas páginas) e a linha no rodapé de cada página inteira (`NOTA` no gerador). Manter as duas em imagens novas.
+5. Ver a imagem inteira antes de publicar: só nomes genéricos, nenhum IP, domínio, métrica ou limiar reais.
+6. O markup (`a.card-shot` e a classe `has-shot` no cartão) está nas duas páginas; mudar uma imagem obriga a mudar as duas línguas.
 
 ## Como testar alterações visuais
 
