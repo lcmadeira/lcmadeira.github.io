@@ -291,6 +291,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 
 /* Captura (dados fictícios) dentro do cartão, com clique para ampliar */
 .card.has-shot { grid-template-rows: auto auto auto 1fr auto auto auto; }
-.card-shot { display: block; border-radius: var(--rs); overflow: hidden; border: 1px solid var(--b); line-height: 0; }
+.card-shot { position: relative; display: block; border-radius: var(--rs); overflow: hidden; border: 1px solid var(--b); line-height: 0; }
 .card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-shot:hover, .card-shot:focus-visible { border-color: var(--accent); }
+.shot-note { position: absolute; right: .5rem; bottom: .5rem; padding: .12rem .55rem; font-size: .7rem; line-height: 1.5; color: var(--t2); background: rgba(17, 17, 27, .88); border: 1px solid var(--b); border-radius: 99px; }
