@@ -107,6 +107,7 @@ Fora deste repositório, o site é apontado pelo README do perfil do GitHub (rep
 ## Proteções do repositório
 
 - **Regra "Proteger master"** (*Settings → Rules*): o `master` não pode ser apagado nem reescrito à força. Não exige pull request, porque o workflow diário faz push de `data/activity.json`.
+- **Verificações obrigatórias (`check` e `lighthouse`): decidido não as exigir (09-12-2026).** Num repositório pessoal o GitHub não deixa a integração do GitHub Actions ser exceção do ruleset (erro 422 «Actor GitHub Actions integration must be part of the ruleset source or owner organization»), e exigir verificações bloquearia o push diário do `activity.yml`. Os dois jobs correm em cada pull request e em cada push para `master`; se um falhar, o push não é desfeito, por isso convém ver o resultado. Só se reabre se o workflow diário passar a publicar por pull request ou por chave de deploy (`DeployKey` como exceção).
 - **GitHub Actions fixadas por SHA**, com o Dependabot a propor atualizações; `check.yml` não guarda credenciais no checkout.
 - **Email dos commits**: o `noreply` do GitHub; o GitHub recusa pushes que exponham o email pessoal.
 
