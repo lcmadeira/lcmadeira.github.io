@@ -23,7 +23,7 @@ Ao mudar o funcionamento do site, atualizar este README; ao tomar uma decisão, 
 | `index.html` | Página em português |
 | `en/index.html` | Página em inglês, com a mesma estrutura e os mesmos cartões |
 | `404.html` | Página de erro; usa caminhos absolutos (`/assets/...`) porque é servida em qualquer endereço |
-| `robots.txt`, `sitemap.xml` | Indicações para os motores de pesquisa; o sitemap lista as duas línguas com `hreflang` e o Painel Pessoal (`/dash/`, publicado a partir do repositório `dash`, no mesmo domínio) |
+| `robots.txt`, `sitemap.xml` | Indicações para os motores de pesquisa; o sitemap lista as duas línguas com `hreflang` o Painel Pessoal (`/dash/`, repositório `dash`) e os Números de spam e burla (`/numeros-spam/`, repositório `numeros-spam`), publicados no mesmo domínio |
 | `.well-known/` | Descoberta por agentes de IA: índice de *agent skills* (`agent-skills/index.json`, com o `digest` SHA-256 de cada `SKILL.md`), `ai-catalog.json`, `api-catalog` (sem extensão, RFC 9727) e `mcp/server-card.json` (servidor MCP do gateway do painel, gerado por `scripts/mcp-server-card.mjs` do `dash`; não editar à mão), que apontam para os dados e o `openapi.json` do painel; o `robots.txt` declara os `Content-Signal`. Ver `docs/decisoes.md`, "Pesquisa" |
 | `assets/site.css` | Estilos partilhados pelas três páginas: tema escuro único, com o sistema visual do Painel Pessoal (cores e regras no comentário do topo) |
 | `assets/activity.js` | Preenche a linha "atualizado há X" de cada cartão a partir de `data/activity.json` |
