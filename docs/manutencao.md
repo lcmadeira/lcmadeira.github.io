@@ -7,7 +7,7 @@ Listas de verificação para manter o site correto. As regras gerais (duas líng
 **Mensal (10 minutos)**
 
 - [ ] Cloudflare → Análise → Web Analytics → `lcmadeira.github.io`: visitas, países, origem (X, Threads, pesquisa), telemóvel vs computador. Se a maioria vier do telemóvel ou de uma rede, rever o que se vê primeiro nesse caso.
-- [ ] Google Search Console → Desempenho: por que pesquisas o site aparece e quantos cliques tem. Indexação → Páginas: `/`, `/en/` e `/dash/` indexadas, sem erros. Sitemaps: estado "Êxito".
+- [ ] Google Search Console → Desempenho: por que pesquisas o site aparece e quantos cliques tem. Indexação → Páginas: `/`, `/en/`, `/dash/` e `/numeros-spam/` indexadas, sem erros. Sitemaps: estado "Êxito".
 - [ ] Bing Webmaster Tools: o mesmo (desempenho, páginas indexadas, sitemap) e a análise de SEO sem avisos.
 - [ ] Pull requests do Dependabot: rever e fazer merge. Se atualizar o `actions/checkout`, correr à mão o workflow "Atualizar atividade dos projetos" e confirmar que o push de `data/activity.json` continua a funcionar.
 - [ ] Separador *Actions*: o workflow diário de atividade sem falhas.
@@ -18,6 +18,7 @@ Listas de verificação para manter o site correto. As regras gerais (duas líng
 - [ ] Números do topo ainda verdadeiros (backups diários, atualização do painel do servidor). Os outros dois são verificados automaticamente.
 - [ ] Horários do cartão "Automação do servidor" e lista `ls -F apps/` ainda corretos.
 - [ ] Cartões continuam a descrever o que o projeto faz hoje.
+- [ ] A captura do cartão dos Números de spam e burla ainda se parece com a página (ver "Capturas nos cartões").
 
 ## Ao alterar…
 
@@ -53,7 +54,7 @@ As cores estão em variáveis no topo de `assets/site.css` (as mesmas do Painel 
 ### Um cartão (projeto novo ou retirado)
 
 1. Cartão nas duas páginas, com ícone (`<symbol id="c-…">` no topo de cada página) e `data-activity` próprio.
-2. Número de projetos no topo (e "um deles público", se mudar): verificado.
+2. Número de projetos no topo (e "dois deles públicos" e a introdução da secção, se mudar o número de públicos): verificado.
 3. `ACTIVITY_MAP` e, se for privado, acesso no `REPOS_READ_TOKEN` (ver `README.md`).
 4. Se for um projeto do trabalho: seguir a regra de "O que pode ser público" do `README.md`.
 
@@ -98,6 +99,14 @@ Nove cartões (todos os projetos privados: Monitor de SLA, Painel de operação,
 4. As imagens dizem que são ilustrativas: a legenda `span.shot-note` por baixo de cada miniatura (nas duas páginas) e a linha no rodapé de cada página inteira (`NOTA` no gerador). Manter as duas em imagens novas.
 5. Ver a imagem inteira antes de publicar: só nomes genéricos, nenhum IP, domínio, métrica ou limiar reais.
 6. O markup (`a.card-shot` e a classe `has-shot` no cartão) está nas duas páginas; mudar uma imagem obriga a mudar as duas línguas.
+
+### A captura dos Números de spam e burla
+
+É a única captura real, porque a página é pública (`assets/numeros-spam-card.webp`, a mesma nas duas línguas; clicar abre o site). Os totais que mostra são os do dia em que foi tirada (11-12-2026).
+
+1. Abrir <https://lcmadeira.github.io/numeros-spam/> em tema escuro.
+2. Capturar o ecrã e recortar do título até aos botões "Reportar" e "Descarregar": **sem nenhum número de telefone** (não pesquisar antes de capturar).
+3. Guardar em WebP (a atual tem 840×442) e, se o tamanho mudar, atualizar `width` e `height` nas duas páginas.
 
 ## Como testar alterações visuais
 

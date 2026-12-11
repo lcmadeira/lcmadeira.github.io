@@ -23,7 +23,7 @@ Ao mudar o funcionamento do site, atualizar este README; ao tomar uma decisão, 
 | `index.html` | Página em português |
 | `en/index.html` | Página em inglês, com a mesma estrutura e os mesmos cartões |
 | `404.html` | Página de erro; usa caminhos absolutos (`/assets/...`) porque é servida em qualquer endereço |
-| `robots.txt`, `sitemap.xml` | Indicações para os motores de pesquisa; o sitemap lista as duas línguas com `hreflang` o Painel Pessoal (`/dash/`, repositório `dash`) e os Números de spam e burla (`/numeros-spam/`, repositório `numeros-spam`), publicados no mesmo domínio |
+| `robots.txt`, `sitemap.xml` | Indicações para os motores de pesquisa; o sitemap lista as duas línguas com `hreflang`, o Painel Pessoal (`/dash/`, repositório `dash`) e os Números de spam e burla (`/numeros-spam/`, repositório `numeros-spam`), publicados no mesmo domínio |
 | `.well-known/` | Descoberta por agentes de IA: índice de *agent skills* (`agent-skills/index.json`, com o `digest` SHA-256 de cada `SKILL.md`), `ai-catalog.json`, `api-catalog` (sem extensão, RFC 9727) e `mcp/server-card.json` (servidor MCP do gateway do painel, gerado por `scripts/mcp-server-card.mjs` do `dash`; não editar à mão), que apontam para os dados e o `openapi.json` do painel; o `robots.txt` declara os `Content-Signal`. Ver `docs/decisoes.md`, "Pesquisa" |
 | `assets/site.css` | Estilos partilhados pelas três páginas: tema escuro único, com o sistema visual do Painel Pessoal (cores e regras no comentário do topo) |
 | `assets/activity.js` | Preenche a linha "atualizado há X" de cada cartão a partir de `data/activity.json` |
@@ -52,8 +52,9 @@ Ao mudar o funcionamento do site, atualizar este README; ao tomar uma decisão, 
   1. acrescentar a linha `novo-projeto <dono>/<repositório>` ao segredo `ACTIVITY_MAP`;
   2. se o repositório for privado, dar-lhe acesso no token `REPOS_READ_TOKEN` (definições do token no GitHub).
 
-  Sem isto o cartão funciona na mesma; só não mostra a data.
-- **Números do topo** (`<dl class="stats">`): são escritos à mão, nas duas páginas. Ao acrescentar ou retirar um cartão, atualizar o número de projetos (e o "um deles público", se mudar); a verificação falha se esse número não bater com os cartões. O número de serviços self-hosted tem de bater com a lista `ls -F apps/` da secção "O que uso" (também verificado); a lista mostra só os serviços, não as peças de infraestrutura ou administração do servidor. Os outros dois (backups diários, atualização do painel do servidor) não são verificados: atualizar quando mudarem no servidor.
+  Sem isto o cartão funciona na mesma; só não mostra a data. O GitHub não mostra o valor atual de um segredo: ao editar o `ACTIVITY_MAP` é preciso colar a lista completa.
+- **Projetos públicos** (grupo "Em destaque · público"): o Painel Pessoal usa `card feature` (duas colunas de texto) e os Números de spam e burla `card split` (texto e captura da página ao lado). A introdução da secção diz quantos são públicos.
+- **Números do topo** (`<dl class="stats">`): são escritos à mão, nas duas páginas. Ao acrescentar ou retirar um cartão, atualizar o número de projetos (e o "dois deles públicos", se mudar); a verificação falha se esse número não bater com os cartões. O número de serviços self-hosted tem de bater com a lista `ls -F apps/` da secção "O que uso" (também verificado); a lista mostra só os serviços, não as peças de infraestrutura ou administração do servidor. Os outros dois (backups diários, atualização do painel do servidor) não são verificados: atualizar quando mudarem no servidor.
 
 - **Frase do topo, imagens de pré-visualização, contactos**: estão repetidos em vários sítios; seguir as listas de `docs/manutencao.md`.
 - **Política de segurança (CSP)**: cada página tem uma meta `Content-Security-Policy` que só deixa carregar recursos do próprio site, das Google Fonts e da Cloudflare (estatísticas). Não há scripts nem estilos embutidos (`<script>` sem `src`, `style="…"`): ficam em `assets/`. Um recurso externo novo obriga a acrescentá-lo à CSP das três páginas, senão o browser bloqueia-o.
@@ -96,14 +97,14 @@ Localmente, os termos privados só são verificados com a variável `PRIVATE_TER
 | Serviço | Para que serve | Onde está no site |
 | --- | --- | --- |
 | GitHub Pages | Alojamento, HTTPS | Ramo `master` |
-| Cloudflare Web Analytics | Estatísticas de visitas sem cookies (páginas, país, origem, dispositivo); painel em Análise → Web Analytics. Browsers com bloqueio (Brave, uBlock) não são contados | Script no fim das três páginas; uma página nova também o deve ter |
+| Cloudflare Web Analytics | Estatísticas de visitas sem cookies (páginas, país, origem, dispositivo); painel em Análise → Web Analytics. Browsers com bloqueio (Brave, uBlock) não são contados | Script no fim das três páginas; uma página nova também o deve ter. O Painel Pessoal e os Números de spam e burla aparecem no mesmo painel, por estarem no mesmo domínio |
 | Google Search Console | Pesquisas, cliques e indexação; sitemap submetido | Meta `google-site-verification` em `index.html` (não remover) |
 | Bing Webmaster Tools | O mesmo para o Bing (e motores que o usam, como o DuckDuckGo e o Ecosia); sitemap submetido | Meta `msvalidate.01` em `index.html` (não remover) |
 | Google Fonts | Inter (o terminal usa a letra monoespaçada do sistema) | `<link>` no `<head>`; autorizado na CSP |
 
 A pesquisa usa ainda `robots.txt`, `sitemap.xml` e um bloco JSON-LD `Person` no `<head>` de cada página. Se mudar a frase do topo, os links ou o email, atualizar também o JSON-LD.
 
-Fora deste repositório, o site é apontado pelo README do perfil do GitHub (repositório público `lcmadeira/lcmadeira`) e pelo campo "site" dos repositórios `lcmadeira.github.io` e `dash`. O Painel Pessoal (`/dash/`) tem as suas próprias metas, imagem de pré-visualização e JSON-LD no repositório `dash`; daqui só vem a entrada no sitemap.
+Fora deste repositório, o site é apontado pelo README do perfil do GitHub (repositório público `lcmadeira/lcmadeira`) e pelo campo "site" dos repositórios `lcmadeira.github.io` e `dash`. O Painel Pessoal (`/dash/`) tem as suas próprias metas, imagem de pré-visualização e JSON-LD no repositório `dash`; daqui só vem a entrada no sitemap. O mesmo vale para os Números de spam e burla (`/numeros-spam/`, repositório `numeros-spam`).
 
 ## Proteções do repositório
 
