@@ -77,6 +77,7 @@
   <symbol id="i-flask" viewBox="0 0 16 16"><path d="M5.5 1h5v1.5h-.8v3.6l4 6.6A1.5 1.5 0 0 1 12.4 15H3.6a1.5 1.5 0 0 1-1.3-2.3l4-6.6V2.5h-.8V1Zm2.3 1.5v4l-1.6 2.7h3.6L8.2 6.5v-4h-.4Z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm5.9 7.2h-2.5a12 12 0 0 0-1-4.8 6.4 6.4 0 0 1 3.5 4.8ZM8 1.7c.6.8 1.6 2.6 1.8 5.5H6.2C6.4 4.3 7.4 2.5 8 1.7ZM5.6 2.4a12 12 0 0 0-1 4.8H2.1a6.4 6.4 0 0 1 3.5-4.8ZM2.1 8.8h2.5a12 12 0 0 0 1 4.8 6.4 6.4 0 0 1-3.5-4.8ZM8 14.3c-.6-.8-1.6-2.6-1.8-5.5h3.6c-.2 2.9-1.2 4.7-1.8 5.5Zm2.4-.7a12 12 0 0 0 1-4.8h2.5a6.4 6.4 0 0 1-3.5 4.8Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M9.3 2.3 14.9 8l-5.6 5.7-1.1-1.1 3.8-3.8H1V7.2h11L8.2 3.4l1.1-1.1Z"/></symbol>
+  <symbol id="c-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="c-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="c-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
   <symbol id="c-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></symbol>
@@ -108,7 +109,7 @@
         </ul>
       </div>
       <dl class="stats">
-        <div><dt data-count="cards">10</dt><dd>projetos, um deles público</dd></div>
+        <div><dt data-count="cards">11</dt><dd>projetos, dois deles públicos</dd></div>
         <div><dt data-count="apps">7</dt><dd>serviços <span class="nw">self-hosted</span> no servidor</dd></div>
         <div><dt>3</dt><dd>backups diários verificados</dd></div>
         <div><dt>30 s</dt><dd>atualização do painel do servidor</dd></div>
@@ -119,7 +120,7 @@
   <section aria-labelledby="projetos">
     <div class="sec-head">
       <h2 id="projetos">Projetos</h2>
-      <p>O painel em destaque é público. O código dos restantes é privado: aqui fica o que cada um resolve e como funciona.</p>
+      <p>Os dois primeiros são públicos. O código dos restantes é privado: aqui fica o que cada um resolve e como funciona.</p>
     </div>
 
     <div class="group-block">
@@ -152,6 +153,23 @@
           <ul class="tags"><li>JavaScript</li><li>Chart.js</li><li>Cloudflare Workers</li><li>PWA</li></ul>
           <p class="activity" data-activity="painel-pessoal" hidden></p>
         </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h4><span class="card-ico"><svg aria-hidden="true"><use href="#c-phone"/></svg></span>Números de spam e burla</h4><span class="badges"><span class="badge public"><svg aria-hidden="true"><use href="#i-globe"/></svg>Público</span></span></div>
+        <p class="goal"><strong>Objetivo:</strong> verificar um número desconhecido antes de devolver a chamada.</p>
+        <ul>
+          <li>Pesquisa de um número, com o tipo de chamada, o número de reportes e as datas.</li>
+          <li>Descarga de um contacto com todos os números, para os bloquear de uma vez no telemóvel.</li>
+          <li>Reportes sem conta, publicados só depois de aprovados; qualquer pessoa pode pedir a remoção.</li>
+        </ul>
+        <p class="cadence">sem base de dados: a lista vive no repositório, com dados abertos em CSV e JSON</p>
+        <ul class="tags"><li>JavaScript</li><li>Python</li><li>GitHub Actions</li><li>Cloudflare Workers</li></ul>
+        <div class="actions">
+          <a class="primary" href="https://lcmadeira.github.io/numeros-spam/" target="_blank" rel="noopener">Abrir o site<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="https://github.com/lcmadeira/numeros-spam" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Código</a>
+        </div>
+        <p class="activity" data-activity="numeros-spam" hidden></p>
       </article>
     </div>
 
