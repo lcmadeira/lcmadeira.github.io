@@ -11,7 +11,6 @@ O que ficou por fazer e o que se sabe que não é perfeito. Ao fazer uma ideia, 
 ## Limitações conhecidas
 
 - **Captura dos Números de spam e burla é fixa**: os totais que mostra ficam desatualizados até ser refeita.
-- **Números do topo parcialmente manuais**: "backups diários" e "atualização do painel do servidor" não são verificados automaticamente.
 - **Estatísticas por defeito**: o Brave e os bloqueadores de anúncios não deixam carregar o script da Cloudflare; os números ficam abaixo da realidade.
 - **Sem cabeçalhos HTTP próprios** no GitHub Pages: a CSP vai por meta tag e não cobre `frame-ancestors`.
 - **Histórico do Git público** com versões antigas mais detalhadas dos cartões do trabalho (ver `docs/decisoes.md`).
