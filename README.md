@@ -31,6 +31,7 @@ Ao mudar o funcionamento do site, atualizar este README; ao tomar uma decisão, 
 | `data/activity.json` | Data da última alteração de cada projeto, gerada pela automação diária |
 | `assets/og.png`, `assets/og-en.png` | Imagens de pré-visualização para as redes sociais (1200×630), geradas a partir de `scripts/og-image.html` (instruções no próprio ficheiro); a frase tem de ser igual à do topo |
 | `assets/<projeto>[-en].webp`, `assets/<projeto>[-en]-card.webp` | Imagens ilustrativas dos nove cartões de projetos privados (página inteira e miniatura 16:9, PT e EN), com dados inventados; ver "Capturas nos cartões" em `docs/manutencao.md` |
+| `assets/numeros-spam-card.webp` | Captura real do topo da página pública dos Números de spam e burla (sem números de telefone), usada nas duas línguas |
 | `favicon.svg`, `favicon.ico`, `assets/*icon*.png` | Ícone do site (monograma LM). O original é o `favicon.svg`; os PNG e o ICO são gerados a partir dele (ver `docs/manutencao.md`) |
 | `scripts/check-site.py` | Verificações antes de publicar (ver abaixo) |
 | `scripts/update-activity.py` | Atualiza `data/activity.json` |
