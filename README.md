@@ -104,7 +104,7 @@ Localmente, os termos privados só são verificados com a variável `PRIVATE_TER
 
 A pesquisa usa ainda `robots.txt`, `sitemap.xml` e um bloco JSON-LD `Person` no `<head>` de cada página. Se mudar a frase do topo, os links ou o email, atualizar também o JSON-LD.
 
-Fora deste repositório, o site é apontado pelo README do perfil do GitHub (repositório público `lcmadeira/lcmadeira`) e pelo campo "site" dos repositórios `lcmadeira.github.io` e `dash`. O Painel Pessoal (`/dash/`) tem as suas próprias metas, imagem de pré-visualização e JSON-LD no repositório `dash`; daqui só vem a entrada no sitemap. O mesmo vale para os Números de spam e burla (`/numeros-spam/`, repositório `numeros-spam`).
+Fora deste repositório, o site é apontado pelo README do perfil do GitHub (repositório público `lcmadeira/lcmadeira`) e pelo campo "site" dos repositórios `lcmadeira.github.io` e `dash`. O perfil e o campo "site" do repositório `numeros-spam` apontam também para essa página. O Painel Pessoal (`/dash/`) tem as suas próprias metas, imagem de pré-visualização e JSON-LD no repositório `dash`; daqui só vem a entrada no sitemap. O mesmo vale para os Números de spam e burla (`/numeros-spam/`, repositório `numeros-spam`).
 
 ## Proteções do repositório
 
