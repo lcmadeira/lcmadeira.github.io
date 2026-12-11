@@ -4,12 +4,13 @@ O que ficou por fazer e o que se sabe que não é perfeito. Ao fazer uma ideia, 
 
 ## Ideias, por ordem de valor
 
-1. **Rever o site com dados reais** de visitas e pesquisas (ver `docs/manutencao.md`) e afinar o que se vê primeiro conforme o dispositivo e a origem mais comuns.
+1. **Rever o site com dados reais** de visitas e pesquisas (ver `docs/manutencao.md`) e afinar o que se vê primeiro conforme o dispositivo e a origem mais comuns. Feita uma primeira revisão a 11-12-2026: o tráfego ainda não chegava para decidir mudanças; repetir quando houver visitas reais.
 2. **Frase de introdução em "O que uso"**, como a que existe em "Projetos". Ficou de fora por decisão do autor (23-11-2026); reconsiderar se a secção crescer.
 3. **Segundo comando no terminal** (por exemplo os horários dos backups), para equilibrar a altura do painel da direita. Ficou de fora por decisão do autor (23-11-2026).
 
 ## Limitações conhecidas
 
+- **Captura dos Números de spam e burla é fixa**: os totais que mostra ficam desatualizados até ser refeita.
 - **Números do topo parcialmente manuais**: "backups diários" e "atualização do painel do servidor" não são verificados automaticamente.
 - **Estatísticas por defeito**: o Brave e os bloqueadores de anúncios não deixam carregar o script da Cloudflare; os números ficam abaixo da realidade.
 - **Sem cabeçalhos HTTP próprios** no GitHub Pages: a CSP vai por meta tag e não cobre `frame-ancestors`.
