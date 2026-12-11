@@ -15,7 +15,6 @@ Listas de verificação para manter o site correto. As regras gerais (duas líng
 
 **Quando muda alguma coisa no servidor ou nos projetos**
 
-- [ ] Números do topo ainda verdadeiros (backups diários, atualização do painel do servidor). Os outros dois são verificados automaticamente.
 - [ ] Horários do cartão "Automação do servidor" e lista `ls -F apps/` ainda corretos.
 - [ ] Cartões continuam a descrever o que o projeto faz hoje.
 - [ ] A captura do cartão dos Números de spam e burla ainda se parece com a página (ver "Capturas nos cartões").
