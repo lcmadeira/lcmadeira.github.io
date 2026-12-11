@@ -209,6 +209,7 @@ h3.group::after { content: ""; flex: 1; height: 1px; background: var(--b); }
   column-gap: 2.5rem; row-gap: 1.2rem;
   align-items: center;
 }
+.split > .card-top { grid-column: 1 / -1; }
 .split-main { display: grid; gap: .85rem; align-content: start; min-width: 0; }
 .split-shot { display: block; line-height: 0; }
 .split-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--b); border-radius: var(--rs); }
