@@ -90,7 +90,7 @@ A atividade dos cartões só aparece com o site servido por HTTP, não ao abrir 
 - aparecer um endereço IPv4, um email (exceto o de contacto, `PUBLIC_EMAIL`) ou um termo privado em qualquer ficheiro publicado;
 - (com `--external`) um link externo devolver 404 ou 410. X e Threads bloqueiam pedidos automáticos e não são verificados.
 
-Localmente, os termos privados só são verificados com a variável `PRIVATE_TERMS` definida; sem ela aparece um aviso. Na CI são sempre verificados.
+Localmente, os termos privados vêm da variável `PRIVATE_TERMS` ou, sem ela, do ficheiro `~/.config/lcmadeira-site/private-terms` (um termo por linha, `#` comenta); sem nenhum dos dois aparece um aviso. Na CI são sempre verificados.
 
 ## Serviços externos
 

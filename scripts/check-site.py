@@ -20,7 +20,8 @@ Falha (código 1) se:
     outro nome: itens da lista com o mesmo data-count-list);
   - aparecer um endereço IPv4, um email (exceto o de contacto, PUBLIC_EMAIL) ou um
     termo privado em qualquer ficheiro publicado. Os termos privados vêm da variável PRIVATE_TERMS (um por linha,
-    segredo do repositório), para a lista não ficar ela própria pública.
+    segredo do repositório) ou, sem ela, de ~/.config/lcmadeira-site/private-terms, para
+    a lista não ficar ela própria pública.
 """
 import hashlib, html.parser, json, os, re, sys, urllib.request, urllib.error
 
@@ -31,6 +32,7 @@ SVG_LEAF = {'path', 'use', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ell
 # Bloqueiam pedidos automáticos: não se verificam (só o formato).
 # Único email que pode ser publicado: o botão de contacto no topo.
 PUBLIC_EMAIL = 'lcmadeira@outlook.pt'
+TERMS_FILE = '~/.config/lcmadeira-site/private-terms'
 SKIP_EXTERNAL = ('https://x.com/', 'https://www.threads.com/')
 # Meta description: o Bing Webmaster Tools assinala fora de 25-160 caracteres.
 DESC_MIN, DESC_MAX = 25, 160
@@ -158,10 +160,21 @@ def published_files():
             if f.endswith(('.html', '.css', '.js', '.json', '.py', '.yml', '.yaml', '.md', '.txt', '.svg', '.webmanifest')):
                 yield os.path.join(d, f)
 
+def private_terms():
+    """Da variável PRIVATE_TERMS (CI); sem ela, do ficheiro local, fora do repositório."""
+    text = os.environ.get('PRIVATE_TERMS', '')
+    if not text.strip():
+        try:
+            with open(os.path.expanduser(TERMS_FILE), encoding='utf-8') as f:
+                text = f.read()
+        except FileNotFoundError:
+            pass
+    return [t.strip() for t in text.splitlines() if t.strip() and not t.strip().startswith('#')]
+
 def check_privacy():
-    terms = [t.strip() for t in os.environ.get('PRIVATE_TERMS', '').splitlines() if t.strip()]
+    terms = private_terms()
     if not terms:
-        warnings.append('PRIVATE_TERMS não definida: termos privados não verificados')
+        warnings.append(f'sem PRIVATE_TERMS nem {TERMS_FILE}: termos privados não verificados')
     ipv4 = re.compile(r'(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])')
     email = re.compile(r'[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+')
     svg_data = re.compile(r'\s(?:d|viewBox|points)="[^"]*"')  # coordenadas SVG não são IPs
