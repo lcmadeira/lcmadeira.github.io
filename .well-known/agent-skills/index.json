@@ -4,9 +4,9 @@
     {
       "name": "portugal-hoje-dados",
       "type": "skill-md",
-      "description": "Obter dados de Portugal publicados pelo painel \"Portugal hoje\" (lcmadeira.github.io/dash) - barragens, cabaz alimentar DECO, Certificados de Aforro, salário médio, preço da habitação, exportações, Euromilhões e Totoloto - em JSON, com a fonte oficial e a data de observação. Usar quando for pedido um destes indicadores para Portugal.",
+      "description": "Obter dados de Portugal publicados pelo painel \"Portugal hoje\" (lcmadeira.github.io/dash) - barragens, cabaz alimentar DECO, Certificados de Aforro, salário médio, preço da habitação, exportações, Euromilhões e Totoloto e curva do Tesouro dos EUA - em JSON, com a fonte oficial e a data de observação. Usar quando for pedido um destes indicadores para Portugal.",
       "url": "/.well-known/agent-skills/portugal-hoje-dados/SKILL.md",
-      "digest": "sha256:319f0933b4c6cf9c4caa6a4b977139f502e321b444158f2252700543b937671e"
+      "digest": "sha256:c43afe0c2d390d9db10a78f64b94f6edab53820d8c63d1696a6dd63c149c2ab4"
     }
   ]
 }
