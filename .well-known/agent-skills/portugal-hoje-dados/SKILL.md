@@ -1,6 +1,6 @@
 ---
 name: portugal-hoje-dados
-description: Obter dados de Portugal publicados pelo painel "Portugal hoje" (lcmadeira.github.io/dash) - barragens, cabaz alimentar DECO, Certificados de Aforro, salário médio, preço da habitação e exportações - em JSON, com a fonte oficial e a data de observação. Usar quando for pedido um destes indicadores para Portugal.
+description: Obter dados de Portugal publicados pelo painel "Portugal hoje" (lcmadeira.github.io/dash) - barragens, cabaz alimentar DECO, Certificados de Aforro, salário médio, preço da habitação, exportações, Euromilhões e Totoloto - em JSON, com a fonte oficial e a data de observação. Usar quando for pedido um destes indicadores para Portugal.
 license: MIT (código); os dados seguem os termos de cada fonte indicada em _meta.source
 ---
 
@@ -18,6 +18,7 @@ O painel <https://lcmadeira.github.io/dash/> publica conjuntos de dados de Portu
 | Salário médio bruto mensal (EUR) | https://lcmadeira.github.io/dash/data/salarios.json | INE, série 0011130 | trimestral |
 | Valor mediano da habitação (EUR/m²) | https://lcmadeira.github.io/dash/data/imob.json | INE | trimestral |
 | Exportações de bens por destino e produto (EUR) | https://lcmadeira.github.io/dash/data/exports.json | INE | mensal (últimos 12 meses) |
+| Último sorteio do Euromilhões e do Totoloto (chave e prémios) | https://lcmadeira.github.io/dash/data/lottery.json | Santa Casa | após cada sorteio (manhã seguinte) |
 
 A descrição formal (OpenAPI 3.1) está em <https://lcmadeira.github.io/dash/openapi.json>.
 
