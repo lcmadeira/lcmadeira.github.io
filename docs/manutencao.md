@@ -7,7 +7,7 @@ Listas de verificação para manter o site correto. As regras gerais (duas líng
 **Mensal (10 minutos)**
 
 - [ ] Cloudflare → Análise → Web Analytics → `lcmadeira.github.io`: visitas, países, origem (X, Threads, pesquisa), telemóvel vs computador. Se a maioria vier do telemóvel ou de uma rede, rever o que se vê primeiro nesse caso.
-- [ ] Google Search Console → Desempenho: por que pesquisas o site aparece e quantos cliques tem. Indexação → Páginas: `/`, `/en/`, `/dash/` e `/numeros-spam/` indexadas, sem erros. Sitemaps: estado "Êxito".
+- [ ] Google Search Console → Desempenho: por que pesquisas o site aparece e quantos cliques tem. Indexação → Páginas: `/`, `/en/`, `/dash/` (e `/dash/combustiveis/`, `/dash/luz/`, `/dash/euribor/`, `/dash/feriados/`) e `/numeros-spam/` indexadas, sem erros. Sitemaps (`/sitemap.xml` e `/dash/sitemap.xml`): estado "Êxito".
 - [ ] Bing Webmaster Tools: o mesmo (desempenho, páginas indexadas, sitemap) e a análise de SEO sem avisos.
 - [ ] Pull requests do Dependabot: rever e fazer merge. Se atualizar o `actions/checkout`, correr à mão o workflow "Atualizar atividade dos projetos" e confirmar que o push de `data/activity.json` continua a funcionar.
 - [ ] Separador *Actions*: o workflow diário de atividade sem falhas.
