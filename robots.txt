@@ -3,3 +3,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://lcmadeira.github.io/sitemap.xml
+Sitemap: https://lcmadeira.github.io/dash/sitemap.xml
