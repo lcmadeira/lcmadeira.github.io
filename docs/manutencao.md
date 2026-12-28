@@ -88,6 +88,24 @@ As cores estão em variáveis no topo de `assets/site.css` (as mesmas do Painel 
 - **Conjunto de dados novo no painel**: atualizar a tabela do `SKILL.md` (e o `digest`) e, no `dash`, o WebMCP, o `openapi.json` e o servidor MCP (ver o README do `dash`, "Acesso para agentes de IA").
 - **Depois da publicação**: confirmar com `curl` que os ficheiros respondem 200, com JSON válido e CORS `*`, e repetir o teste de *agent readiness* da Cloudflare (75/100 a 30-11-2026).
 
+## Avisar o Bing de páginas novas (IndexNow)
+
+O ficheiro `bc53158a22864eea6891685033b2db39.txt` na raiz é a chave do [IndexNow](https://www.indexnow.org/); é pública por definição, não é um segredo. A 28-12-2026 o Bing conhecia as páginas mas nunca as tinha lido («Detetado, mas não pesquisado»). Para voltar a enviar todos os URLs dos dois sitemaps, depois de publicar uma página nova:
+
+```bash
+python3 - <<'PY'
+import json, re, urllib.request
+base = "https://lcmadeira.github.io"
+urls = sorted({u for s in ("/sitemap.xml", "/dash/sitemap.xml")
+               for u in re.findall(r"<loc>([^<]+)</loc>", urllib.request.urlopen(base + s).read().decode())})
+body = json.dumps({"host": "lcmadeira.github.io", "key": "bc53158a22864eea6891685033b2db39", "urlList": urls}).encode()
+req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+print(urllib.request.urlopen(req).status, len(urls), "URLs")
+PY
+```
+
+200 ou 202 quer dizer «recebido», não «indexado».
+
 ## Capturas nos cartões
 
 Nove cartões (todos os projetos privados: Monitor de SLA, Painel de operação, Indicador de serviço, Servidor doméstico, Automação do servidor, Homelab Control, Inbox Assistant, Radar X, buffer-cli) têm uma miniatura 16:9 com clique para ampliar. **Não são capturas dos projetos reais**: são páginas desenhadas de raiz, com dados inventados, geradas por `scripts/capturas-ficticias.py` (uma versão por língua, PT e EN). Nunca fotografar o painel real: tem nomes de máquinas, IPs e valores reais.
