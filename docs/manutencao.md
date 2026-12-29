@@ -106,6 +106,12 @@ PY
 
 200 ou 202 quer dizer «recebido», não «indexado».
 
+Se o `api.indexnow.org` cortar a ligação (aconteceu a 29-12-2026), enviar o mesmo pedido para `https://www.bing.com/indexnow`.
+
+O Google não usa o IndexNow. Para uma página nova ou alterada: Search Console → **Inspeção de URLs** → **Solicitar indexação**, uma vez por endereço (repetir não acelera).
+
+A 29-12-2026 os dois sitemaps apareciam na Search Console como «Não foi possível obter», apesar de responderem 200 com XML válido. Foram reenviados nesse dia; a causa está por apurar.
+
 ## Capturas nos cartões
 
 Nove cartões (todos os projetos privados: Monitor de SLA, Painel de operação, Indicador de serviço, Servidor doméstico, Automação do servidor, Homelab Control, Inbox Assistant, Radar X, buffer-cli) têm uma miniatura 16:9 com clique para ampliar. **Não são capturas dos projetos reais**: são páginas desenhadas de raiz, com dados inventados, geradas por `scripts/capturas-ficticias.py` (uma versão por língua, PT e EN). Nunca fotografar o painel real: tem nomes de máquinas, IPs e valores reais.
